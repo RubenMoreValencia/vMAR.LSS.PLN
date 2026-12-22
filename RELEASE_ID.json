@@ -1,0 +1,15 @@
+{
+  "project": "vMAR.LSS.PLN",
+  "milestone": "LSS-H05",
+  "software_version": "0.1.0-h05",
+  "status": "local-candidate",
+  "language": "C23",
+  "dependencies": [
+    {"project": "vMAR.LSS", "milestone": "H02"},
+    {"project": "vMAR.LSS.ES", "milestone": "H03"},
+    {"project": "vMAR.LSS.Lexico", "milestone": "H04"}
+  ],
+  "dependency_commit_shas": null,
+  "macos_acceptance": "pending",
+  "r_acceptance": "pending"
+}

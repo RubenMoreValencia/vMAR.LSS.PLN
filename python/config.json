@@ -1,0 +1,5 @@
+{
+  "project": "vMAR.LSS.PLN",
+  "module": "pln",
+  "target": "lss_pln_cli"
+}
