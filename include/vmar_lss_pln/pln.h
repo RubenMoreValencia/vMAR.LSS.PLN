@@ -1,6 +1,7 @@
 #ifndef VMAR_LSS_PLN_H
 #define VMAR_LSS_PLN_H
 #include "vmar_lss_lexico/lexico.h"
+#include "vmar_lss_pln/syntax.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -26,6 +27,11 @@ lss_pln_status lss_pln_create(const lss_lex_engine *,const lss_es_bundle *,lss_p
 void lss_pln_free(lss_pln_engine *);
 lss_pln_status lss_pln_analyze(const lss_pln_engine *,const char *text,const char *question,lss_pln_analysis **);
 void lss_pln_analysis_free(lss_pln_analysis *);
+/* H13 adapter. clauses has one nondecreasing ID per lexical token. numbers may
+   be NULL (unknown) or contain count elements. Output follows syntax.h. */
+lss_syn_status lss_pln_syntax_candidates(const lss_pln_analysis *analysis,
+ const size_t *clauses,const lss_syn_number *numbers,size_t count,
+ size_t max_distance,lss_syn_edge *out,size_t capacity,size_t *needed);
 #ifdef __cplusplus
 }
 #endif

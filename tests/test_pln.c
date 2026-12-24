@@ -26,6 +26,14 @@ int main(int argc,char **argv){
  CHECK(lss_pln_analyze(p,"La evidencia confirma la mejora del proceso","¿Qué relaciones aparecen?",&a)==LSS_PLN_OK);
  CHECK(!strcmp(a->intent,"relaciones"));CHECK(!strcmp(a->intent_rule,"functional"));
  int subject=0,object=0;for(size_t i=0;i<a->edge_count;i++){subject|=!strcmp(a->edges[i].type,"nsubj");object|=!strcmp(a->edges[i].type,"obj");}
- CHECK(subject&&object);lss_pln_analysis_free(a);
+ CHECK(subject&&object);
+ size_t clauses[32]={0},needed=0; lss_syn_edge candidates[64];
+ CHECK(a->lexical->count<=32);
+ CHECK(lss_pln_syntax_candidates(a,clauses,NULL,a->lexical->count,6,NULL,0,&needed)==LSS_SYN_OK);
+ CHECK(needed>0 && needed<=64);
+ CHECK(lss_pln_syntax_candidates(a,clauses,NULL,a->lexical->count,6,candidates,64,&needed)==LSS_SYN_OK);
+ for(size_t j=0;j<needed;j++) CHECK(candidates[j].end>candidates[j].start);
+ CHECK(lss_pln_syntax_candidates(a,clauses,NULL,0,6,candidates,64,&needed)==LSS_SYN_ARGUMENT);
+ lss_pln_analysis_free(a);
  lss_pln_free(p);lss_lex_free(lex);lss_es_free(es);puts("LSS-H05 contracts PASS");return 0;
 }

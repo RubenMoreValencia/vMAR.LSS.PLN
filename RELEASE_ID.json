@@ -1,15 +1,10 @@
 {
   "project": "vMAR.LSS.PLN",
-  "milestone": "LSS-H05",
-  "software_version": "0.1.0-h05",
-  "status": "local-candidate",
-  "language": "C23",
-  "dependencies": [
-    {"project": "vMAR.LSS", "milestone": "H02"},
-    {"project": "vMAR.LSS.ES", "milestone": "H03"},
-    {"project": "vMAR.LSS.Lexico", "milestone": "H04"}
-  ],
-  "dependency_commit_shas": null,
-  "macos_acceptance": "pending",
-  "r_acceptance": "pending"
+  "milestone": "LSS-H21",
+  "version": "0.4.0-h21-candidate",
+  "state": "candidate-local-validation",
+  "approved_milestones": "H13-H20",
+  "formal_acceptance": "pending-owner",
+  "publication": "owner-managed",
+  "previous_release": "docs/RELEASE_PRE_H21.json"
 }

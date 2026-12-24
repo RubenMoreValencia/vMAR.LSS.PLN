@@ -1,0 +1,16 @@
+{
+  "project": "vMAR.LSS.PLN",
+  "milestone": "LSS-H15",
+  "software_version": "0.4.0-h15-candidate",
+  "baseline": "LSS-H14",
+  "status": "initial-candidate",
+  "language": "C23",
+  "validation": {
+    "gcc_direct_contracts": "passed",
+    "native_pln_udtmt_adtr_pipeline": "passed",
+    "cmake_ctest": "pending-local",
+    "r": "pending-local",
+    "independent_corpus": "pending"
+  },
+  "publication": "owner-managed"
+}

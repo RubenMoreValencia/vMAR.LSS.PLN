@@ -41,3 +41,11 @@ From the project root, run examples with PYTHONPATH=python to enable imports.
 ## Validation and publication
 
 See RELEASE_ID.json for historical status and docs/VALIDACION_PUBLICACION.md for current checks. Preserve contracts and R references. Publish this directory as the repository root. The owner manages commits and publication.
+
+## H13 candidate extension
+
+An optional C API in `vmar_lss_pln/syntax.h` generates dependency candidates from tagged tokens. The PLN adapter in `pln.h` accepts caller-supplied clause IDs and optional number features. See [H13 scope](docs/ALCANCE_H13.md). Historical H05 behavior remains available.
+
+## H14 candidate
+
+The optional coreference API records antecedents, candidate chains and abstentions. The lexical mention extractor is provisional. See [H14 scope](docs/ALCANCE_H14.md).

@@ -1,3 +1,5 @@
+> **Continuidad H21** · Consulta [el expediente de cierre](docs/CIERRE_H21.md). H20 aprobado por el investigador. H21 pendiente de aceptación local.
+
 # vMAR.LSS.PLN
 
 [Español](README.md) · [English](README.en.md)
@@ -41,3 +43,11 @@ Desde la raíz, ejecuta los ejemplos con PYTHONPATH=python para habilitar las im
 ## Validación y publicación
 
 Consulta RELEASE_ID.json para el estado histórico y docs/VALIDACION_PUBLICACION.md para las comprobaciones actuales. Conserva los contratos y referencias R. Publica el contenido de esta carpeta como raíz del repositorio. Los commits y la publicación corresponden al propietario.
+
+## Extensión H13 candidata
+
+La API optativa `vmar_lss_pln/syntax.h` genera candidatos de dependencias con límites de cláusula y número suministrados. El adaptador está declarado en `pln.h`. Consulte [alcance H13](docs/ALCANCE_H13.md). La respuesta histórica H05 permanece disponible.
+
+## H14 — Correferencia candidata
+
+La API `vmar_lss_pln/coref.h` registra antecedentes, cadenas, alternativas y abstenciones. El extractor léxico propone menciones de un token. Consulta [alcance H14](docs/ALCANCE_H14.md) para conocer sus límites y la regla de puntuación. La validación C–R se ejecuta con el paquete de validación H14.
