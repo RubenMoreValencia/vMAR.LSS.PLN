@@ -10,7 +10,7 @@ function(add_lex_dependency)
  add_subdirectory("${VMAR_LSS_LEXICO_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/lex_dependency" EXCLUDE_FROM_ALL)
 endfunction()
 add_lex_dependency()
-add_library(vmar_lss_pln src/pln.c src/syntax.c src/pln_syntax.c src/coref.c src/alcance.c)
+add_library(vmar_lss_pln src/pln.c src/syntax.c src/pln_syntax.c src/coref.c src/alcance.c src/evidence_h23.c src/semantic_h23.c src/qualification_h23.c)
 set_target_properties(vmar_lss_pln PROPERTIES C_STANDARD 23 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
 target_include_directories(vmar_lss_pln PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(vmar_lss_pln PUBLIC vmar_lss_lexico)
@@ -50,4 +50,28 @@ if(LSS_H14_R_BRIDGE)
  add_library(lss_h14_bridge SHARED src/h14_bridge.c)
  set_target_properties(lss_h14_bridge PROPERTIES C_STANDARD 23 C_STANDARD_REQUIRED YES C_EXTENSIONS NO)
  target_link_libraries(lss_h14_bridge PRIVATE vmar_lss_pln)
+endif()
+
+# H23-R1: structural evidence validation
+if(BUILD_TESTING)
+ add_executable(lss_h23_evidence_test tests/test_evidence_h23.c)
+ target_link_libraries(lss_h23_evidence_test PRIVATE vmar_lss_pln)
+ add_test(NAME h23_evidence_contracts COMMAND lss_h23_evidence_test)
+endif()
+
+# H23-R2: semantic role candidates
+if(BUILD_TESTING)
+ add_executable(lss_h23_semantic_test tests/test_semantic_h23.c)
+ target_link_libraries(lss_h23_semantic_test PRIVATE vmar_lss_pln)
+ add_test(NAME h23_semantic_contracts COMMAND lss_h23_semantic_test)
+endif()
+
+# H23-R3: scope projection
+if(BUILD_TESTING)
+ add_executable(lss_h23_qualification_test
+  tests/test_qualification_h23.c)
+ target_link_libraries(lss_h23_qualification_test
+  PRIVATE vmar_lss_pln)
+ add_test(NAME h23_qualification_contracts
+  COMMAND lss_h23_qualification_test)
 endif()
